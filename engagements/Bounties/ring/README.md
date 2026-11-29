@@ -13,6 +13,7 @@
 - Ring triage overlay (continuity + program caps): `TRIAGE-STRATEGY.md`
 - Shared triage contract (all campaigns): [`../../../reference/TRIAGE-STRATEGY.md`](../../../reference/TRIAGE-STRATEGY.md)
 - Shared JKALI01 tooling contract (all campaigns): [`../../../reference/TOOLING-INVENTORY.md`](../../../reference/TOOLING-INVENTORY.md)
+- PDCP asset enumeration (2026-11-28 ET): [`research-logs/ASSET-ENUMERATION.md`](research-logs/ASSET-ENUMERATION.md)
 - Session research logs: `research-logs/`
 
 ## Ground Rules
