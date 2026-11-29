@@ -1,0 +1,49 @@
+# Shared campaign parameters. No tokens.
+# A campaign file sets PROGRAM and, when the program requires one, UA_PREFIX,
+# then sources this file. Source it from the campaign directory, or set HERE
+# to that directory first.
+#
+#   PROGRAM=ring UA_PREFIX=RingResearcher EMAIL_DOMAIN=wearehackerone.com . ./campaign.params
+
+: "${HERE:=$(pwd)}"
+
+REPO_ROOT=$HERE
+while [ ! -f "$REPO_ROOT/reference/campaign.params" ]; do
+  _next=$(dirname "$REPO_ROOT")
+  if [ "$_next" = "$REPO_ROOT" ]; then
+    echo "reference/campaign.params: repo root not found from $HERE" >&2
+    return 1 2>/dev/null || exit 1
+  fi
+  REPO_ROOT=$_next
+done
+unset _next
+export REPO_ROOT
+
+# RESEARCHER_USERNAME, not USERNAME: zsh reserves USERNAME for the login name.
+export RESEARCHER_USERNAME=jacob-kraniak
+
+# Full alias domain for the platform. A campaign sets this before sourcing.
+# HackerOne uses wearehackerone.com. Bugcrowd uses bugcrowdninja.com.
+# Do not append .com here: some platforms do not use a .com alias host.
+if [ -z "${EMAIL_DOMAIN:-}" ]; then
+  echo "EMAIL_DOMAIN is not set. Example: EMAIL_DOMAIN=wearehackerone.com" >&2
+  return 1 2>/dev/null || exit 1
+fi
+export EMAIL_DOMAIN
+export TEST_EMAIL="${RESEARCHER_USERNAME}@${EMAIL_DOMAIN}"
+
+: "${UA_PREFIX:=}"
+if [ -n "$UA_PREFIX" ]; then
+  export UA_VALUE="${UA_PREFIX}_${RESEARCHER_USERNAME}"
+else
+  export UA_VALUE="$RESEARCHER_USERNAME"
+fi
+export UA_HEADER="User-Agent: ${UA_VALUE}"
+
+# engagements/Bounties/<program>/targets.md and .../snapshots/
+export BOUNTIES_ROOT="$REPO_ROOT/engagements/Bounties"
+: "${PROGRAM:=$(basename "$HERE")}"
+export PROGRAM
+export CAMPAIGN_DIR="$BOUNTIES_ROOT/$PROGRAM"
+export CAMPAIGN_TARGETS="$CAMPAIGN_DIR/targets.md"
+export CAMPAIGN_OUTPUT="$CAMPAIGN_DIR/snapshots"

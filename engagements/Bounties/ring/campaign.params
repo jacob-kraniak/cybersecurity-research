@@ -7,17 +7,23 @@
 # Wrapper scripts set HERE; if you source this by hand, do it from this directory.
 
 : "${HERE:=$(pwd)}"
-export RING_SNAPSHOTS="$HERE/snapshots"
+export PROGRAM=ring
+export UA_PREFIX=RingResearcher
+export EMAIL_DOMAIN=wearehackerone.com
+# shellcheck disable=SC1091
+. "$HERE/../../../reference/campaign.params"
 
 export RING_CASE=BB-2026-1126-01
-export RING_UA=RingResearcher_jacob-kraniak
-export RING_UA_HEADER="User-Agent: ${RING_UA}"
-export RING_TEST_EMAIL=jacob-kraniak@wearehackerone.com
+export RING_UA="$UA_VALUE"
+export RING_UA_HEADER="$UA_HEADER"
+export RING_TEST_EMAIL="$TEST_EMAIL"
 export RING_RATE_CAP=5
 export RING_RL=2
+export RING_SNAPSHOTS="$CAMPAIGN_OUTPUT"
 
-export RING_TARGETS="$RING_SNAPSHOTS/ring-nuclei-targets.txt"
-export RING_NUCLEI_OUT="$RING_SNAPSHOTS/ring-nuclei-app.txt"
+# Trimmed list: live hosts active, 404 roots commented out.
+export RING_TARGETS="$CAMPAIGN_TARGETS"
+export RING_NUCLEI_OUT="$CAMPAIGN_OUTPUT/ring-nuclei-app.txt"
 # Next run's checkpoint. A scan already in progress keeps its own file under ~/.cache/nuclei/.
 # Uncomment only to resume an existing checkpoint in snapshots/:
 # export RING_NUCLEI_RESUME="$RING_SNAPSHOTS/ring-nuclei.resume"
