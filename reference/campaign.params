@@ -3,7 +3,7 @@
 # then sources this file. Source it from the campaign directory, or set HERE
 # to that directory first.
 #
-#   PROGRAM=ring UA_PREFIX=RingResearcher EMAIL_DOMAIN=wearehackerone.com . ./campaign.params
+#   PROGRAM=ring UA_PREFIX=RingResearcher EMAIL_DOMAIN=wearehackerone.com RATE_CAP=5 . ./campaign.params
 
 : "${HERE:=$(pwd)}"
 
@@ -47,3 +47,46 @@ export PROGRAM
 export CAMPAIGN_DIR="$BOUNTIES_ROOT/$PROGRAM"
 export CAMPAIGN_TARGETS="$CAMPAIGN_DIR/targets.md"
 export CAMPAIGN_OUTPUT="$CAMPAIGN_DIR/snapshots"
+
+# Shared integer knobs. Wrappers map these onto each tool's flags:
+#   RATE_LIMIT   nuclei -rl / httpx-toolkit -rl / ffuf -rate
+#   TIMEOUT      nuclei -timeout / httpx-toolkit -timeout / ffuf -timeout
+#   RETRIES      nuclei -retries / httpx-toolkit -retries
+#                (ffuf has no direct equivalent)
+#   CONCURRENCY  nuclei -c / httpx-toolkit -threads / ffuf -t
+# Tool-specific knobs (nuclei -prc, -severity, -etags) stay in the campaign file.
+#
+# RATE_CAP is the program-imposed requests-per-second ceiling. The campaign
+# must set it before sourcing this file. RATE_LIMIT is the working rate
+# wrappers actually pass; it defaults to 2 and must stay <= RATE_CAP.
+# Nuclei's -rl is per-host, so a multi-host run can exceed RATE_CAP in
+# aggregate even when RATE_LIMIT is within the cap.
+
+if [ -z "${RATE_CAP:-}" ]; then
+  echo "RATE_CAP is not set. Example: RATE_CAP=5" >&2
+  return 1 2>/dev/null || exit 1
+fi
+
+: "${RATE_LIMIT:=2}"
+: "${TIMEOUT:=10}"
+: "${RETRIES:=1}"
+: "${CONCURRENCY:=10}"
+
+for _name in RATE_CAP RATE_LIMIT TIMEOUT RETRIES CONCURRENCY; do
+  eval "_val=\$$_name"
+  case $_val in
+    ''|*[!0-9]*)
+      echo "$_name must be a non-negative integer (got: $_val)" >&2
+      unset _name _val
+      return 1 2>/dev/null || exit 1
+      ;;
+  esac
+done
+unset _name _val
+
+if [ "$RATE_LIMIT" -gt "$RATE_CAP" ]; then
+  echo "RATE_LIMIT ${RATE_LIMIT} is above the program cap ${RATE_CAP}" >&2
+  return 1 2>/dev/null || exit 1
+fi
+
+export RATE_CAP RATE_LIMIT TIMEOUT RETRIES CONCURRENCY

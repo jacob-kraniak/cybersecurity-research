@@ -5,8 +5,8 @@ HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
 . "$HERE/campaign.params"
 
-if [ "$RING_RL" -gt "$RING_RATE_CAP" ]; then
-  echo "RING_RL ${RING_RL} is above the program cap ${RING_RATE_CAP}" >&2
+if [ "$RATE_LIMIT" -gt "$RATE_CAP" ]; then
+  echo "RATE_LIMIT ${RATE_LIMIT} is above the program cap ${RATE_CAP}" >&2
   exit 1
 fi
 
@@ -31,14 +31,14 @@ fi
 
 exec nuclei -ni \
   -l "$RING_TARGETS" \
-  -H "$RING_UA_HEADER" \
-  -rl "$RING_RL" -c "$RING_NUCLEI_C" -prc "$RING_NUCLEI_PRC" \
+  -H "$UA_HEADER" \
+  -rl "$RATE_LIMIT" -c "$CONCURRENCY" -prc "$RING_NUCLEI_PRC" \
   -severity "$RING_NUCLEI_SEVERITY" \
   -eid "$RING_NUCLEI_EID" \
   -etags "$RING_NUCLEI_ETAGS" \
   -ept "$RING_NUCLEI_EPT" \
-  -timeout "$RING_NUCLEI_TIMEOUT" \
-  -retries "$RING_NUCLEI_RETRIES" \
+  -timeout "$TIMEOUT" \
+  -retries "$RETRIES" \
   $RESUME_ARGS \
   -stats -si "$RING_NUCLEI_STATS_INTERVAL" \
   -o "$RING_NUCLEI_OUT"

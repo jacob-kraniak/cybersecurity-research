@@ -1,6 +1,6 @@
 # Ring campaign parameters. Source this file; do not put tokens in it.
 #   . ./campaign.params
-# Program cap is RING_RATE_CAP requests/second per service.
+# Program cap is RATE_CAP requests/second per service (see RATE_LIMIT for the working rate).
 # Named .params because the repo gitignore ignores *.env.
 #
 # Runtime snapshots live in ./snapshots (gitignored except README.md).
@@ -10,6 +10,9 @@
 export PROGRAM=ring
 export UA_PREFIX=RingResearcher
 export EMAIL_DOMAIN=wearehackerone.com
+# Program cap is 5 req/s per service. Working rate stays at 2 unless you raise it (still <= RATE_CAP).
+export RATE_CAP=5
+export RATE_LIMIT=2
 # shellcheck disable=SC1091
 . "$HERE/../../../reference/campaign.params"
 
@@ -17,8 +20,8 @@ export RING_CASE=BB-2026-1126-01
 export RING_UA="$UA_VALUE"
 export RING_UA_HEADER="$UA_HEADER"
 export RING_TEST_EMAIL="$TEST_EMAIL"
-export RING_RATE_CAP=5
-export RING_RL=2
+export RING_RATE_CAP="$RATE_CAP"
+export RING_RL="$RATE_LIMIT"
 export RING_SNAPSHOTS="$CAMPAIGN_OUTPUT"
 
 # Trimmed list: live hosts active, 404 roots commented out.
@@ -28,12 +31,12 @@ export RING_NUCLEI_OUT="$CAMPAIGN_OUTPUT/ring-nuclei-app.txt"
 # Uncomment only to resume an existing checkpoint in snapshots/:
 # export RING_NUCLEI_RESUME="$RING_SNAPSHOTS/ring-nuclei.resume"
 
-export RING_NUCLEI_C=10
+export RING_NUCLEI_C="$CONCURRENCY"
 export RING_NUCLEI_PRC=4
 export RING_NUCLEI_SEVERITY=medium,high,critical
 export RING_NUCLEI_EID=azure-domain-tenant
 export RING_NUCLEI_ETAGS=dos,fuzz,intrusive,sqli,rce,lfi,xss,ssrf,redirect
 export RING_NUCLEI_EPT=dns,tcp,ssl,headless,javascript,code
-export RING_NUCLEI_TIMEOUT=10
-export RING_NUCLEI_RETRIES=1
+export RING_NUCLEI_TIMEOUT="$TIMEOUT"
+export RING_NUCLEI_RETRIES="$RETRIES"
 export RING_NUCLEI_STATS_INTERVAL=60
