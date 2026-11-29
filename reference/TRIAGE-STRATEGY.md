@@ -1,6 +1,6 @@
 # Triage & Hunting Strategy (Reusable Contract)
 
-- **Audience:** Grok Build on JKALI01 + operator
+- **Audience:** Operator (strategy in Bot chat) + Grok Build on JKALI01 for agreed repo and script changes
 - **Scope:** Program-agnostic. Engagement folders supply rate limits, required headers/User-Agent, in-scope hosts, and continuity state.
 - **Companion:** [`TOOLING-INVENTORY.md`](./TOOLING-INVENTORY.md) for which JKALI01 tools map to each phase.
 
@@ -11,8 +11,8 @@
 1. **Honor the engagement scope file first.** Assets, out-of-scope list, rate limits, banned tests, and required headers/User-Agent come from the engagement `SCOPE.md` (or equivalent). Never invent program rules.
 2. **Automated mapping only when the program allows it.** If limited scanners are permitted, stay inside the documented rate/header caps. If scanners are banned, mapping is manual/proxy-only.
 3. **Surface-mapping-first, not blind fuzzing.** Map the attack surface, fingerprint and cluster it, then deep-dive outliers. Do **not** burn cycles on blind shaped-GET fuzzing until something looks anomalous.
-4. **Build does breadth; the operator does targeted depth.** Build handles high-volume parse/map/cluster/flag work and surfaces outliers. The operator runs targeted deep scans manually with Kali tooling.
-5. **No background auto-approve.** Build must not run unattended auto-approve loops that churn tokens with no useful output. Every targeted scan is operator-initiated. Between asks, Build analyzes — it does not continuously probe.
+4. **Bot chat owns strategy; Build owns bulk mutations.** Approach, recommendations, and workflow iteration are settled in the operator's Bot chat. Grok Build applies agreed bulk directory mutations and script changes; it may parse Burp MCP and existing artifacts to make those edits accurate, but it is not the source of strategy or hunting recommendations. The operator runs targeted scans on JKALI01 with per-command approval.
+5. **No background auto-approve.** Build must not run unattended auto-approve loops that churn tokens with no useful output. Every targeted scan is operator-initiated. Between asks, Build waits; it does not continuously probe.
 6. **Lean on Burp MCP when enabled.** Prefer reading Burp scan results and proxy history over re-requesting. Parse what is already captured first.
 
 ---
@@ -33,7 +33,7 @@
 
 ### Phase C — Targeted Deep-Dive (operator, manual on JKALI01)
 - Operator picks leads and runs class-specific checks by hand (Burp Repeater/Intruder, multi-account access-control diffing, OAuth flow checks).
-- Build prepares request templates, diffs responses, and tracks open/closed leads — and does **not** auto-fire targeted scans.
+- Bot chat helps pick leads and interpret results. Build may prepare request templates, diffs, and inventory updates when asked — and does **not** auto-fire targeted scans or originate the hunting plan.
 
 ---
 
@@ -70,18 +70,23 @@ Engagement overlays may re-order these (e.g., device Low payout vs web Low payou
 
 ## 4. Continuity State (engagement-owned)
 
-Proxy-history progress, host queues, WHOIS gates, and blocked prerequisites live in the **engagement** triage overlay (for example `engagements/Bounties/<program>/TRIAGE-STRATEGY.md`), not in this shared contract. Build resumes from that overlay.
+Proxy-history progress, host queues, WHOIS gates, and blocked prerequisites live in the **engagement** triage overlay (for example `engagements/Bounties/<program>/TRIAGE-STRATEGY.md`), not in this shared contract. Work resumes from that overlay.
 
 ---
 
 ## 5. Grok Build Operating Contract
 
-### Build does autonomously (when instructed; analysis-heavy)
-- Parse Burp proxy history and scan results via MCP when available.
-- Map endpoints, parameters, and JS-referenced routes; normalize the inventory.
-- Fingerprint/cluster the surface and flag outliers.
-- Maintain the ranked leads list and host-queue state from the engagement overlay.
-- Prepare request templates and response diffs for the operator’s manual checks.
+Platform split: the operator's Bot chat owns strategy, feedback, and recommendations. Grok Build is for bulk directory mutations and script changes once that approach is settled. The operator runs targeted commands on JKALI01 with per-command approval.
+
+### Bot chat owns
+- Approach, workflow iteration, and hunting recommendations.
+- Review of scan output and advice on which leads to pursue.
+- Changes to this contract and other methodology docs.
+
+### Build does (when instructed; after the approach is settled)
+- Bulk directory mutations and script/wrapper changes in the repo.
+- Campaign param, target-list, and engagement-note updates as agreed.
+- Parse Burp proxy history and scan results via MCP, or other existing artifacts, when that parsing is needed to make the agreed edits accurate.
 - Any Build-issued requests obey engagement rate limits and required headers/User-Agent.
 
 ### Operator runs manually on JKALI01 (Build hands these off)
@@ -91,6 +96,7 @@ Proxy-history progress, host queues, WHOIS gates, and blocked prerequisites live
 - Any decision to submit a report.
 
 ### Hard rules
+- **Build is not the source of strategy.** Do not invent a new hunting plan or override a settled approach because a ruleset in this repo is more specific. If the two conflict, stop and ask.
 - **No background auto-approve** and no unattended probing loops.
 - **No third-party OOB** unless the engagement explicitly allows it; prefer operator-owned self-hosted infrastructure when OOB is required.
 - **No PoC/exploit code in public `main`.** Strategy and leads only on public branches.

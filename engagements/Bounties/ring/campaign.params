@@ -24,7 +24,7 @@ export RING_RATE_CAP="$RATE_CAP"
 export RING_RL="$RATE_LIMIT"
 export RING_SNAPSHOTS="$CAMPAIGN_OUTPUT"
 
-# Trimmed list: live hosts active, 404 roots commented out.
+# URL lines only. This Nuclei build counts every non-empty line, including '#' comments.
 export RING_TARGETS="$CAMPAIGN_TARGETS"
 export RING_NUCLEI_OUT="$CAMPAIGN_OUTPUT/ring-nuclei-app.txt"
 # Next run's checkpoint. A scan already in progress keeps its own file under ~/.cache/nuclei/.
