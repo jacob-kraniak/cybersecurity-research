@@ -1,0 +1,26 @@
+# Ring campaign parameters. Source this file; do not put tokens in it.
+#   . ./campaign.params
+# Program cap is RING_RATE_CAP requests/second per service.
+# Named .params because the repo gitignore ignores *.env.
+
+export RING_CASE=BB-2026-1126-01
+export RING_UA=RingResearcher_jacob-kraniak
+export RING_UA_HEADER="User-Agent: ${RING_UA}"
+export RING_TEST_EMAIL=jacob-kraniak@wearehackerone.com
+export RING_RATE_CAP=5
+export RING_RL=2
+
+export RING_TARGETS=/tmp/ring-nuclei-targets.txt
+export RING_NUCLEI_OUT=/tmp/ring-nuclei-app.txt
+# Next run's checkpoint. A scan already in progress keeps its own file under ~/.cache/nuclei/.
+export RING_NUCLEI_RESUME=/tmp/ring-nuclei.resume
+
+export RING_NUCLEI_C=10
+export RING_NUCLEI_PRC=4
+export RING_NUCLEI_SEVERITY=medium,high,critical
+export RING_NUCLEI_EID=azure-domain-tenant
+export RING_NUCLEI_ETAGS=dos,fuzz,intrusive,sqli,rce,lfi,xss,ssrf,redirect
+export RING_NUCLEI_EPT=dns,tcp,ssl,headless,javascript,code
+export RING_NUCLEI_TIMEOUT=10
+export RING_NUCLEI_RETRIES=1
+export RING_NUCLEI_STATS_INTERVAL=60

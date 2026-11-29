@@ -3,7 +3,7 @@
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
-. "$HERE/campaign.env"
+. "$HERE/campaign.params"
 
 if [ "$RING_RL" -gt "$RING_RATE_CAP" ]; then
   echo "RING_RL ${RING_RL} is above the program cap ${RING_RATE_CAP}" >&2
