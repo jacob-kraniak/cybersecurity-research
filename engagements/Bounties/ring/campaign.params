@@ -2,6 +2,12 @@
 #   . ./campaign.params
 # Program cap is RING_RATE_CAP requests/second per service.
 # Named .params because the repo gitignore ignores *.env.
+#
+# Runtime snapshots live in ./snapshots (gitignored except README.md).
+# Wrapper scripts set HERE; if you source this by hand, do it from this directory.
+
+: "${HERE:=$(pwd)}"
+export RING_SNAPSHOTS="$HERE/snapshots"
 
 export RING_CASE=BB-2026-1126-01
 export RING_UA=RingResearcher_jacob-kraniak
@@ -10,10 +16,11 @@ export RING_TEST_EMAIL=jacob-kraniak@wearehackerone.com
 export RING_RATE_CAP=5
 export RING_RL=2
 
-export RING_TARGETS=/tmp/ring-nuclei-targets.txt
-export RING_NUCLEI_OUT=/tmp/ring-nuclei-app.txt
+export RING_TARGETS="$RING_SNAPSHOTS/ring-nuclei-targets.txt"
+export RING_NUCLEI_OUT="$RING_SNAPSHOTS/ring-nuclei-app.txt"
 # Next run's checkpoint. A scan already in progress keeps its own file under ~/.cache/nuclei/.
-export RING_NUCLEI_RESUME=/tmp/ring-nuclei.resume
+# Uncomment only to resume an existing checkpoint in snapshots/:
+# export RING_NUCLEI_RESUME="$RING_SNAPSHOTS/ring-nuclei.resume"
 
 export RING_NUCLEI_C=10
 export RING_NUCLEI_PRC=4

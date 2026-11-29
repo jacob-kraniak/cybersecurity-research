@@ -1,5 +1,5 @@
 #!/bin/sh
-# Uses campaign.env. Do not start this while another nuclei scan is running.
+# Uses campaign.params. Do not start this while another nuclei scan is running.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
@@ -15,6 +15,20 @@ if pgrep -x nuclei >/dev/null 2>&1; then
   exit 1
 fi
 
+if [ ! -f "$RING_TARGETS" ]; then
+  echo "targets file not found: $RING_TARGETS" >&2
+  exit 1
+fi
+
+RESUME_ARGS=
+if [ -n "${RING_NUCLEI_RESUME:-}" ]; then
+  if [ ! -f "$RING_NUCLEI_RESUME" ]; then
+    echo "RING_NUCLEI_RESUME is set but not found: $RING_NUCLEI_RESUME" >&2
+    exit 1
+  fi
+  RESUME_ARGS="-resume $RING_NUCLEI_RESUME"
+fi
+
 exec nuclei -ni \
   -l "$RING_TARGETS" \
   -H "$RING_UA_HEADER" \
@@ -25,6 +39,6 @@ exec nuclei -ni \
   -ept "$RING_NUCLEI_EPT" \
   -timeout "$RING_NUCLEI_TIMEOUT" \
   -retries "$RING_NUCLEI_RETRIES" \
-  -resume "$RING_NUCLEI_RESUME" \
+  $RESUME_ARGS \
   -stats -si "$RING_NUCLEI_STATS_INTERVAL" \
   -o "$RING_NUCLEI_OUT"

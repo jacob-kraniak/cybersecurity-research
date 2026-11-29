@@ -15,6 +15,7 @@
 - Shared JKALI01 tooling contract (all campaigns): [`../../../reference/TOOLING-INVENTORY.md`](../../../reference/TOOLING-INVENTORY.md)
 - PDCP asset enumeration (2026-11-28 ET): [`research-logs/ASSET-ENUMERATION.md`](research-logs/ASSET-ENUMERATION.md)
 - Session research logs: `research-logs/`
+- Local runtime snapshots (gitignored except README): `snapshots/`
 
 ## Ground Rules
 
