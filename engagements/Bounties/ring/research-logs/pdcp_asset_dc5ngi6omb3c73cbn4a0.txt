@@ -1,0 +1,10 @@
+https://prd-ring-web-us.prd.rings.solutions
+https://fw.ring.com
+https://billing.ring.com
+https://admin.ring.com
+https://api.ring.com
+https://app.ring.com
+https://publicsafety.ring.com
+https://nw.ring.com
+https://oauth.ring.com
+https://ring.com
