@@ -57,6 +57,9 @@ Full host table, stack notes, and next actions: [`research-logs/ASSET-ENUMERATIO
 - **Queued (order):** `app.ring.com` → `api.ring.com` → `billing.ring.com`, then `admin.ring.com` / `nw.ring.com` / `fw.ring.com` / `publicsafety.ring.com` / `prd-ring-web-us.prd.rings.solutions`
 - **Out of scope file — leave alone:** `static.ring.com`, `chatbot.rc3.ring.com` (also excluded by employee-communication / support-chat rules)
 - **WHOIS 2026-11-28:** `blinkforhome.com` and `immedia-semi.com` are both registered to Amazon Technologies, Inc. (MarkMonitor, Route 53). No child names yet. Do not send HTTP to a child until that name is checked. See `research-logs/2026-11-28-blink-immedia-whois.md`.
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 - **Blocked pending prerequisite:** authenticated access-control / IDOR waits on **two** `@wearehackerone.com` test accounts
 
