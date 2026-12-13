@@ -146,7 +146,37 @@ Presence on JKALI01 ≠ permission. Do not use for typical web/API bounty work u
 
 ---
 
+## Playbook tools and JKALI01 equivalents
+
+[bugbounty.info](https://bugbounty.info/) names several tools that are **not** required on JKALI01. Do not install them to match a write-up. Use the equivalent already on the host, or an offline parser over files the operator saved. The operator still approves any command that touches a program.
+
+| Playbook tool (absent from the JKALI01 starter path) | JKALI01 equivalent | Boundary |
+|---|---|---|
+| `subfinder` | `amass` (passive first), then `dnsrecon` / `dnsenum` only if the program allows | Same role: subdomain names. Operator runs it. |
+| `gowitness` | `eyewitness` | Screenshot triage of hosts already in scope |
+| `katana`, `hakrawler` | Burp proxy history and site map, plus offline JS reading ([`AI-ASSISTED-HUNTING.md`](./AI-ASSISTED-HUNTING.md), [`../tools-scripts/offline/js_extract.py`](../tools-scripts/offline/js_extract.py)) | No extra crawler unless the operator approves one under the program caps |
+| `gau`, `waybackurls` | `curl` to the Wayback CDX API (`https://web.archive.org/cdx/search/cdx`) | Index query only. The request goes to the archive, not the program host |
+
+## Offline helpers
+
+[`../tools-scripts/offline/`](../tools-scripts/offline/) parses local files. The scripts do not open sockets, do not scan, and do not generate payloads.
+
+| Script | Reads | Emits |
+|---|---|---|
+| `triage_httpx.py` | Saved `httpx` JSONL | Ranked host table or JSON |
+| `snapshot_diff.sh` | Two line-based snapshot files | Added and removed lines (`comm -23`) |
+| `httpx_to_sqlite.py` + `schema.sql` | Saved `httpx` JSONL | Local SQLite rows; `--new-since-hours` delta |
+| `openapi_paths.py` | Local OpenAPI or Swagger JSON | `METHOD PATH` plus auth and parameter summary |
+| `js_extract.py` | Local `.js` files | Unverified path, route, and parameter leads |
+
+Policy for the database files and raw input: [`DATA-MANAGEMENT.md`](./DATA-MANAGEMENT.md).
+
+---
+
 ## Related
 
 - Phase methodology / Build contract: [`TRIAGE-STRATEGY.md`](./TRIAGE-STRATEGY.md)
+- AI reading aids: [`AI-ASSISTED-HUNTING.md`](./AI-ASSISTED-HUNTING.md)
+- Snapshots and local SQLite: [`DATA-MANAGEMENT.md`](./DATA-MANAGEMENT.md)
+- QUILL drafts: [`REPORTING-GUIDE.md`](./REPORTING-GUIDE.md)
 - Engagement overlays: `engagements/Bounties/<program>/`, `engagements/VDP/<program>/`
