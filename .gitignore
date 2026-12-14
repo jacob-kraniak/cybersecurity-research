@@ -432,3 +432,19 @@ FodyWeavers.xsd
 # Campaign runtime snapshots (local reference; keep off main)
 engagements/**/snapshots/*
 !engagements/**/snapshots/README.md
+
+# Scanner resume dirs and browser profile files dropped beside research logs.
+# Local captures only. See reference/DATA-MANAGEMENT.md.
+nuclei[0-9]*/
+scoped_dir*/
+SingletonCookie
+SingletonLock
+SingletonSocket
+
+# Local SQLite indexes. Never commit the database.
+engagements/**/*.sqlite
+engagements/**/*.sqlite3
+engagements/**/*.db
+research-logs/**/*.sqlite
+research-logs/**/*.sqlite3
+research-logs/**/*.db
